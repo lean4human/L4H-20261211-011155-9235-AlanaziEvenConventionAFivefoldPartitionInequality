@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011155-9235-AlanaziEvenConventionAFivefoldPartitionInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Under Convention (A), let $q_{eu}^{od}(n)$ and $q_{od}^{eu}(n)$ count the two families defined below.\n\nProve that for every even integer $n\\ge 2$,\n\n$$\nq_{eu}^{od}(n)>5q_{od}^{eu}(n).\n$$",
+          "title": "Alanazi et al. Conjecture 10.3 on the factor-five bound at even weights",
+          "value": "The conjecture specifies the full even-weight range for a strict factor-five bound between two counts of partitions with parts separated by parity. The paper proves the bound for sufficiently large weights, and the conjecture asks for every positive even weight."
+        },
+        "zh": {
+          "statement": "在约定（A）下，记 $q_{eu}^{od}(n)$ 和 $q_{od}^{eu}(n)$ 分别为下述两类分拆的个数。\n\n证明对所有偶整数 $n\\ge 2$，都有\n\n$$\nq_{eu}^{od}(n)>5q_{od}^{eu}(n).\n$$",
+          "title": "Alanazi 等人关于偶数分拆五倍下界的猜想 10.3",
+          "value": "这项猜想给出了两类按部件奇偶性分隔的分拆计数满足严格五倍界的完整偶数范围。原文证明该界对充分大的整数成立，猜想要求覆盖每个正偶整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abdulaziz M. Alanazi",
+          "Gitartha Kalita",
+          "Pankaj Jyoti Mahanta",
+          "Manjil P. Saikia"
+        ],
+        "locator": "The first assertion of Conjecture 10.3 on page 19. The definitions appear on pages 1 through 3.",
+        "path": "README.md",
+        "prior_credit": "Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, Manjil P. Saikia posed the factor-five conjecture in their paper.",
+        "revision": "7185b8b393468e7c456c4422e93fc4817d744c4a",
+        "sha256": "fb50e4bb68e5813fce05d22bc8eb69b1ec7e26f4b9b25acdd2879d043edad690"
+      },
+      "state": "preparing",
+      "target_digest": "7e6d2051aa64e092ff503fd552f5e2dd186b00d7e078553406a5c48d95f04f21"
+    }
+  }
 }
