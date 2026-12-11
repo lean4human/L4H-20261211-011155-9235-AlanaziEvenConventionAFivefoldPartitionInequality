@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The weight two satisfies both hypotheses. Zero falls below the lower bound, and three falls outside the even domain.",
+      "clause": "even-weight-domain",
+      "conclusion": "The two family counts satisfy the same strict factor-five comparison separately at each weight in this domain.",
+      "definitions": "Weight means the sum of all parts of the partition. The same natural weight indexes both partition types.",
+      "dependencies": "The weight clause uses natural numbers, evenness and order from Mathlib. Every signed integer satisfying the manuscript bound is a natural number.",
+      "hypotheses": "Lean's evenness condition and lower bound require divisibility by two and a minimum weight of two, as in the source.",
+      "nonvacuity": "Two meets the assumptions and gives left count one and right count zero. Eight meets the assumptions and gives a positive right count.",
+      "quantifiers": "Every integer weight is in scope exactly when it is even and at least two. The natural number binder preserves all such integers.",
+      "scope_and_credit": "The even-weight range comes from the first assertion of Conjecture 10.3 on page 19 of the preprint by Alanazi, Kalita, Mahanta and Saikia.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single part two is allowed in the left family at weight two. Two parts equal to one are excluded from both families.",
+      "clause": "nonunitary-partitions",
+      "conclusion": "Both cardinalities therefore count partitions without parts equal to one while preserving arbitrary allowed multiplicities.",
+      "definitions": "Mathlib partitions store a multiset of positive parts with total weight equal to the index. The two subtypes each exclude the part one.",
+      "dependencies": "Mathlib's partition type supplies positivity, multiplicity and the exact weight. Each subtype uses the same explicit nonmembership predicate for one.",
+      "hypotheses": "Every part is already positive in the ambient partition type. Excluding one makes the minimum allowed part two in both subtypes.",
+      "nonvacuity": "At weight eight the pure-even partition with single part eight and the pure-odd partition with parts three and five satisfy the common part restriction.",
+      "quantifiers": "The part constraint applies to every part in every partition counted by either family at a fixed eligible weight.",
+      "scope_and_credit": "Page one defines the ambient partition families and page three gives the exclusion of one and the counting letter used in the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The partition made of two twos allows an empty upper block. The partition with parts three and five allows an empty lower block.",
+      "clause": "even-lower-family",
+      "conclusion": "The cardinality named evenBelow is the count with unrestricted even parts below distinct odd parts under Convention A.",
+      "definitions": "The subscript denotes unrestricted even lower parts and the superscript denotes distinct odd upper parts. The odd filter is exactly the upper block.",
+      "dependencies": "The multiset filter and no-duplicates predicate constrain odd multiplicities. The pairwise universal comparison is vacuous when either block is empty.",
+      "hypotheses": "Parts are at least two. Odd parts occur at most once, even parts may repeat, and each even part is strictly smaller than each odd part.",
+      "nonvacuity": "Every eligible weight admits its single even part. The mixed partition with parts two, three and five also satisfies the conditions at weight ten.",
+      "quantifiers": "For every candidate partition, every even part is compared with every odd part. The distinctness requirement also applies across all odd parts.",
+      "scope_and_credit": "The paper's page two exception for the unrestricted even lower block authorizes pure-odd partitions in this family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight two the family is empty. At weight eight the pure-odd partition with parts three and five qualifies with an empty upper block.",
+      "clause": "odd-lower-family",
+      "conclusion": "The cardinality named oddBelow is the count with a nonempty block of distinct odd parts below unrestricted even parts under Convention A.",
+      "definitions": "The subscript denotes distinct odd lower parts and the superscript denotes unrestricted even upper parts. The odd filter now describes the lower block.",
+      "dependencies": "The existential condition implements the required lower block, and the multiset filter, no-duplicates predicate and universal comparison implement its restrictions.",
+      "hypotheses": "Parts are at least two, the odd submultiset is nonempty and has no duplicates, and each odd part is strictly smaller than each even part.",
+      "nonvacuity": "For every eligible even weight from eight onward, the two distinct odd parts three and the weight minus three give a valid partition.",
+      "quantifiers": "There must be an odd part in every counted partition. Every odd part is compared with every even part when an even part is present.",
+      "scope_and_credit": "Page two of the preprint requires the odd lower block under Convention A. The two families remain different when the upper block is absent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weights two, four, six and eight the left and right pairs are one and zero, two and zero, three and zero, and six and one, respectively.",
+      "clause": "strict-factor-five-bound",
+      "conclusion": "The left count exceeds five times the right count strictly. Lean writes the smaller expression first and uses a strict less-than relation.",
+      "definitions": "The left count is evenBelow and the right count is oddBelow. Each is the cardinality of a subtype of the finite set of partitions of the weight.",
+      "dependencies": "Natural cardinality, multiplication by five and strict order suffice to express the statement. The target invokes no analytic or combinatorial proof of the bound.",
+      "hypotheses": "The bound uses the paper's first convention, its non-unitary partition counts, and the same evenness and minimum weight as the manuscript.",
+      "nonvacuity": "At weight eight the comparison is six strictly greater than five, so a positive right count is covered as well as the zero cases.",
+      "quantifiers": "The factor-five comparison is asserted for every even natural weight at least two, including weights where the right-hand count is zero.",
+      "scope_and_credit": "Page nineteen states this assertion independently. Proposition 10.5 and Remark 10.6 give the eventual bound, while the conjecture asks for the explicit full even range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a511266ec8c9bfc913c54abb0acba0a5cb9f71e7f52c0df5becbdc0ef2af2bff",
+  "repository": "lean4human/L4H-20261211-011155-9235-AlanaziEvenConventionAFivefoldPartitionInequality",
+  "reviewer_operation": "site-review-f-KxHe3_umTjuLPLuU0P5shkEYAdjgu2Pw3IawaGx-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independently stated first assertion of Conjecture 10.3 on page nineteen supplies the convention, the two counts, the strict factor five and the entire even range beginning at two. Pages one through three supply the definitions of weight, the parity and multiplicity labels, eligibility of pure-parity partitions and exclusion of one. The five clause anchors cover these conditions and the comparison in the frozen target. The source's second assertion has its own convention, families, factor and range. The eventual bound and the numerical check through four hundred supply partial evidence for the first assertion.",
+  "source_digest": "fb50e4bb68e5813fce05d22bc8eb69b1ec7e26f4b9b25acdd2879d043edad690",
+  "target_id": "proposition"
+}
