@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every even integer $n\\ge 2$,",
+      "id": "even-weight-domain",
+      "lean_fragment": "∀ n : ℕ, Even n → 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partition of $n$ is a multiset of positive integers summing to $n$. In both families every part is at least $2$",
+      "id": "nonunitary-partitions",
+      "lean_fragment": "let evenBelow := Nat.card {p : Nat.Partition n //\n      (1 ∉ p.parts)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- In $q_{eu}^{od}(n)$ the lower block consists of even parts that may repeat, and the upper block consists of distinct odd parts. Either block may be empty.",
+      "id": "even-lower-family",
+      "lean_fragment": "let evenBelow := Nat.card {p : Nat.Partition n //\n      (1 ∉ p.parts) ∧\n      (p.parts.filter (fun a => a % 2 = 1)).Nodup ∧\n      (∀ a ∈ p.parts, ∀ b ∈ p.parts, a % 2 = 0 → b % 2 = 1 → a < b)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- In $q_{od}^{eu}(n)$ the lower block consists of distinct odd parts and must be nonempty. The upper block consists of even parts that may repeat and may be empty.",
+      "id": "odd-lower-family",
+      "lean_fragment": "let oddBelow := Nat.card {p : Nat.Partition n //\n      (1 ∉ p.parts) ∧\n      (p.parts.filter (fun a => a % 2 = 1)).Nodup ∧\n      (∃ a ∈ p.parts, a % 2 = 1) ∧\n      (∀ a ∈ p.parts, ∀ b ∈ p.parts, a % 2 = 1 → b % 2 = 0 → a < b)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every even integer $n\\ge 2$,\n\n$$\nq_{eu}^{od}(n)>5q_{od}^{eu}(n).\n$$",
+      "id": "strict-factor-five-bound",
+      "lean_fragment": "(∀ a ∈ p.parts, ∀ b ∈ p.parts, a % 2 = 1 → b % 2 = 0 → a < b)}\n    5 * oddBelow < evenBelow",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7185b8b393468e7c456c4422e93fc4817d744c4a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts partitions with distinct odd parts and unrestricted even parts in both possible orders. It requires a nonempty lower block when the odd parts are below and asks for a strict factor of five in favor of the even parts below.",
+      "credit": "Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta and Manjil P. Saikia posed this assertion as the first part of Conjecture 10.3 in their 2026 preprint. Their paper records the finite numerical check and establishes the bound for sufficiently large weights.",
+      "motivation": "The paper establishes a comparison of two non-unitary partition counts and obtains a strict fivefold bound for sufficiently large weights. This assertion asks for the bound at every positive even weight.",
+      "statement": "Under Convention (A), let $q_{eu}^{od}(n)$ and $q_{od}^{eu}(n)$ count the two families defined below.\n\nProve that for every even integer $n\\ge 2$,\n\n$$\nq_{eu}^{od}(n)>5q_{od}^{eu}(n).\n$$",
+      "title": "Alanazi et al. Conjecture 10.3 on the factor-five bound at even weights"
+    },
+    "zh": {
+      "contribution": "形式化沿用原文的第一种约定，分别计数偶数部件在下和奇数部件在下的分拆。偶数部件可以重复，奇数部件互异，奇数在下时下部须非空。结论要求前一计数严格大于后一计数的五倍。",
+      "credit": "Abdulaziz M. Alanazi、Gitartha Kalita、Pankaj Jyoti Mahanta 和 Manjil P. Saikia 在二〇二六年预印本的猜想十点三第一项提出此命题。原文报告了有限范围的数值核验，并证明充分大权重上的同一比较。",
+      "motivation": "原论文比较了两类不含部件一的奇偶分隔分拆，并证明充分大的权重满足严格五倍界。这项猜想问该界是否对每个正偶数权重成立。",
+      "statement": "在约定（A）下，记 $q_{eu}^{od}(n)$ 和 $q_{od}^{eu}(n)$ 分别为下述两类分拆的个数。\n\n证明对所有偶整数 $n\\ge 2$，都有\n\n$$\nq_{eu}^{od}(n)>5q_{od}^{eu}(n).\n$$",
+      "title": "Alanazi 等人关于偶数分拆五倍下界的猜想 10.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011155-9235-AlanaziEvenConventionAFivefoldPartitionInequality",
+  "review_scope": {
+    "boundary_cases": "At weight two the left family has the partition with a single part two and the right family is empty. At weight eight the respective counts are six and one, in agreement with Table 1.",
+    "correspondence": {
+      "conclusion": "The number of partitions with even lower parts strictly exceeds five times the number with odd lower parts.",
+      "correspondence": "The two subtypes impose eligibility on Mathlib's partitions by parity, order, multiplicities and exclusion of one. Their natural cardinalities enter the strict comparison in the orientation of the source.",
+      "definitions": "Pages one through three define the partition notation, the rule for single-parity partitions under Convention A, and the counts after excluding parts equal to one.",
+      "hypotheses": "A weight is even and at least two. Every lower part is strictly smaller than every upper part. Odd parts are distinct, even parts may repeat, and the odd lower block must be present.",
+      "reviewer": "site-review-f-KxHe3_umTjuLPLuU0P5shkEYAdjgu2Pw3IawaGx-Y",
+      "scope": "This audit covers the first assertion on page nineteen, with the definitions on pages one through three. The second assertion of Conjecture 10.3 is an independent comparison under the Ballantine and Welch convention.",
+      "source_statement": "The first assertion of Conjecture 10.3 in the first arXiv version makes the strict fivefold comparison under Convention A at every even weight at least two."
+    },
+    "dependencies": "The statement uses standard Mathlib natural partitions, multiset restrictions and natural cardinalities. Theorem 1.7 and Proposition 10.5 in the source provide a weaker comparison and an eventual comparison, respectively.",
+    "domains": "The index is a natural weight. The manuscript's even integers at least two identify the same domain. Each partition is a finite multiset of positive integer parts summing to that weight.",
+    "nonvacuity": "The singleton even part belongs to the left family at every eligible weight. The right family is nonempty from weight eight onward on the even domain.",
+    "preparer": "site-publication-7185b8b393468e7c456c4422e93fc4817d744c4a",
+    "reviewer": "site-review-f-KxHe3_umTjuLPLuU0P5shkEYAdjgu2Pw3IawaGx-Y",
+    "source_sha256": "fb50e4bb68e5813fce05d22bc8eb69b1ec7e26f4b9b25acdd2879d043edad690",
+    "target_digest": "7e6d2051aa64e092ff503fd552f5e2dd186b00d7e078553406a5c48d95f04f21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abdulaziz M. Alanazi",
+      "Gitartha Kalita",
+      "Pankaj Jyoti Mahanta",
+      "Manjil P. Saikia"
+    ],
+    "locator": "The first assertion of Conjecture 10.3 on page 19. The definitions appear on pages 1 through 3.",
+    "path": "README.md",
+    "prior_credit": "Abdulaziz M. Alanazi, Gitartha Kalita, Pankaj Jyoti Mahanta, Manjil P. Saikia posed the factor-five conjecture in their paper.",
+    "revision": "7185b8b393468e7c456c4422e93fc4817d744c4a",
+    "sha256": "fb50e4bb68e5813fce05d22bc8eb69b1ec7e26f4b9b25acdd2879d043edad690"
+  },
+  "source_digest": "fb50e4bb68e5813fce05d22bc8eb69b1ec7e26f4b9b25acdd2879d043edad690",
+  "sources": {
+    "README.md": {
+      "sha256": "fb50e4bb68e5813fce05d22bc8eb69b1ec7e26f4b9b25acdd2879d043edad690"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, Even n → 2 ≤ n →\n    let evenBelow := Nat.card {p : Nat.Partition n //\n      (1 ∉ p.parts) ∧\n      (p.parts.filter (fun a => a % 2 = 1)).Nodup ∧\n      (∀ a ∈ p.parts, ∀ b ∈ p.parts, a % 2 = 0 → b % 2 = 1 → a < b)}\n    let oddBelow := Nat.card {p : Nat.Partition n //\n      (1 ∉ p.parts) ∧\n      (p.parts.filter (fun a => a % 2 = 1)).Nodup ∧\n      (∃ a ∈ p.parts, a % 2 = 1) ∧\n      (∀ a ∈ p.parts, ∀ b ∈ p.parts, a % 2 = 1 → b % 2 = 0 → a < b)}\n    5 * oddBelow < evenBelow\n",
+    "state": "preparing",
+    "target_digest": "7e6d2051aa64e092ff503fd552f5e2dd186b00d7e078553406a5c48d95f04f21"
+  },
+  "target_id": "proposition"
+}
